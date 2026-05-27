@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keval Mothaliya — Career Intelligence Advisor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#04080F;
+  --bg2:#070D1A;
+  --bg3:#0A1220;
+  --c1:#00C8FF;
+  --c2:#7B2FFF;
+  --c3:#A259FF;
+  --c4:#00FFB2;
+  --glow1:rgba(0,200,255,0.35);
+  --glow2:rgba(123,47,255,0.35);
+  --text:#E4EAFF;
+  --muted:#7A88AB;
+  --border:rgba(0,200,255,0.12);
+  --glass:rgba(10,18,32,0.75);
+  --radius:16px;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  font-size:16px;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CUSTOM CURSOR */
+#cursor{
+  width:12px;height:12px;
+  background:var(--c1);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;
+  z-index:9999;
+  transition:transform 0.1s;
+  mix-blend-mode:screen;
+}
+#cursor-ring{
+  width:36px;height:36px;
+  border:1.5px solid rgba(0,200,255,0.5);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;
+  z-index:9998;
+  transition:left 0.12s ease,top 0.12s ease,transform 0.2s;
+}
+body:hover #cursor{opacity:1}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--c2);border-radius:4px}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:0 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  height:70px;
+  background:rgba(4,8,15,0.8);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:background 0.3s;
+}
+.nav-logo{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:800;font-size:1.15rem;
+  letter-spacing:0.04em;
+  background:linear-gradient(90deg,var(--c1),var(--c3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  color:var(--muted);font-size:0.85rem;text-decoration:none;
+  font-weight:500;letter-spacing:0.04em;text-transform:uppercase;
+  transition:color 0.2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;
+  background:var(--c1);transition:width 0.3s;
+}
+.nav-links a:hover{color:var(--c1)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  background:linear-gradient(135deg,var(--c2),var(--c1));
+  color:#fff;border:none;padding:0.55rem 1.4rem;
+  border-radius:50px;font-size:0.82rem;font-weight:600;
+  letter-spacing:0.04em;cursor:pointer;text-decoration:none;
+  transition:box-shadow 0.3s,transform 0.2s;
+}
+.nav-cta:hover{box-shadow:0 0 24px var(--glow1);transform:translateY(-1px)}
+.nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.nav-burger span{width:22px;height:2px;background:var(--c1);border-radius:2px;transition:0.3s}
+
+/* HERO */
+#hero{
+  position:relative;height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+#hero-canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,200,255,0.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,200,255,0.05) 1px,transparent 1px);
+  background-size:60px 60px;
+  animation:gridMove 20s linear infinite;
+}
+@keyframes gridMove{
+  0%{background-position:0 0}
+  100%{background-position:60px 60px}
+}
+.radar{
+  position:absolute;right:8%;top:50%;transform:translateY(-50%);
+  width:360px;height:360px;opacity:0.18;
+}
+.radar-ring{
+  position:absolute;inset:0;
+  border-radius:50%;
+  border:1px solid var(--c1);
+  animation:radarPulse 3s ease-in-out infinite;
+}
+.radar-ring:nth-child(2){width:65%;height:65%;top:17.5%;left:17.5%;animation-delay:0.5s}
+.radar-ring:nth-child(3){width:35%;height:35%;top:32.5%;left:32.5%;animation-delay:1s}
+@keyframes radarPulse{
+  0%,100%{opacity:0.4;transform:scale(1)}
+  50%{opacity:1;transform:scale(1.03)}
+}
+.radar-sweep{
+  position:absolute;inset:0;border-radius:50%;overflow:hidden;
+}
+.radar-sweep::after{
+  content:'';position:absolute;
+  width:50%;height:50%;top:50%;left:50%;
+  background:conic-gradient(transparent 340deg,rgba(0,200,255,0.6) 360deg);
+  transform-origin:0 0;
+  animation:sweep 3s linear infinite;
+}
+@keyframes sweep{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.radar-center{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:8px;height:8px;border-radius:50%;
+  background:var(--c1);box-shadow:0 0 12px var(--c1);
+}
+
+.hero-content{
+  position:relative;z-index:2;
+  max-width:720px;
+  padding:0 5%;
+  text-align:left;
+  margin-left:6%;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:rgba(0,200,255,0.07);
+  border:1px solid rgba(0,200,255,0.22);
+  border-radius:6px;padding:0.38rem 0.9rem;
+  font-size:0.7rem;font-weight:600;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--c1);
+  margin-bottom:1.5rem;
+  font-family:'JetBrains Mono',monospace;
+}
+.hero-badge::before{
+  content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--c4);box-shadow:0 0 8px var(--c4);
+  animation:blink 1.5s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+h1.hero-title{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:clamp(2rem,4.2vw,3.8rem);
+  font-weight:800;line-height:1.12;
+  letter-spacing:-0.025em;
+  margin-bottom:1rem;
+  color:#E8EEFF;
+}
+h1.hero-title span{
+  background:linear-gradient(120deg,var(--c1) 0%,var(--c3) 55%,var(--c2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  display:block;margin-top:0.1em;
+}
+.hero-sub{
+  color:var(--muted);font-size:0.82rem;
+  letter-spacing:0.09em;text-transform:uppercase;
+  font-weight:500;margin-bottom:1.6rem;
+  display:flex;flex-wrap:wrap;gap:0.2rem 0;
+  align-items:center;
+}
+.hero-sub span{color:rgba(0,200,255,0.5);margin:0 0.6rem}
+.hero-typing-wrap{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:clamp(0.95rem,2vw,1.2rem);
+  font-weight:600;
+  display:flex;align-items:center;gap:0.6rem;
+  margin-bottom:2.4rem;
+  min-height:1.8em;
+  padding:0.7rem 1rem;
+  background:rgba(0,200,255,0.04);
+  border-left:2px solid var(--c1);
+  border-radius:0 6px 6px 0;
+  width:fit-content;max-width:100%;
+}
+.hero-typing-label{
+  color:var(--muted);font-family:'Inter',sans-serif;
+  font-size:0.82rem;font-weight:400;flex-shrink:0;
+}
+#typing-text{color:var(--c1)}
+.cursor-blink{
+  display:inline-block;width:2px;height:1em;
+  background:var(--c1);vertical-align:middle;
+  animation:cursorBlink 0.8s step-end infinite;flex-shrink:0;
+}
+@keyframes cursorBlink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-btns{display:flex;gap:0.85rem;flex-wrap:wrap}
+.btn-primary{
+  padding:0.8rem 1.8rem;
+  background:linear-gradient(135deg,var(--c2),var(--c1));
+  color:#fff;border:none;border-radius:6px;
+  font-size:0.88rem;font-weight:600;cursor:pointer;
+  text-decoration:none;display:inline-block;
+  transition:box-shadow 0.3s,transform 0.2s;
+  letter-spacing:0.03em;font-family:'Plus Jakarta Sans',sans-serif;
+}
+.btn-primary:hover{
+  box-shadow:0 0 28px var(--glow1),0 0 50px rgba(123,47,255,0.25);
+  transform:translateY(-2px);
+}
+.btn-ghost{
+  padding:0.8rem 1.8rem;
+  background:transparent;
+  color:var(--c1);
+  border:1.5px solid rgba(0,200,255,0.35);
+  border-radius:6px;
+  font-size:0.88rem;font-weight:600;cursor:pointer;
+  text-decoration:none;display:inline-block;
+  transition:all 0.3s;letter-spacing:0.03em;
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+.btn-ghost:hover{
+  background:rgba(0,200,255,0.07);
+  border-color:var(--c1);
+  box-shadow:0 0 18px var(--glow1);
+  transform:translateY(-2px);
+}
+.hero-scroll{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0.4rem;
+  color:var(--muted);font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;
+  animation:fadeInUp 1s 1.5s both;font-family:'Inter',sans-serif;
+}
+.scroll-line{
+  width:1px;height:40px;
+  background:linear-gradient(to bottom,var(--c1),transparent);
+  animation:scrollAnim 2s ease-in-out infinite;
+}
+@keyframes scrollAnim{
+  0%{transform:scaleY(0);transform-origin:top}
+  50%{transform:scaleY(1);transform-origin:top}
+  51%{transform:scaleY(1);transform-origin:bottom}
+  100%{transform:scaleY(0);transform-origin:bottom}
+}
+
+/* SECTION LAYOUT */
+section{padding:7rem 5%;max-width:1200px;margin:0 auto}
+.section-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--c1);margin-bottom:0.8rem;
+  display:flex;align-items:center;gap:0.6rem;
+}
+.section-tag::before{
+  content:'//';color:var(--c2);
+}
+h2.section-title{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:clamp(2rem,4vw,3rem);
+  font-weight:800;line-height:1.1;
+  letter-spacing:-0.02em;
+  margin-bottom:1rem;
+}
+h2.section-title em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--c1),var(--c3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.section-divider{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border),transparent);
+  margin:0;
+}
+
+/* ABOUT */
+#about-wrap{
+  display:grid;grid-template-columns:1fr 1.6fr;gap:4rem;
+  align-items:center;
+}
+.about-portrait-wrap{
+  position:relative;display:flex;justify-content:center;
+}
+.portrait-glow{
+  position:absolute;inset:-30px;
+  background:radial-gradient(circle,var(--glow2) 0%,transparent 70%);
+  border-radius:50%;animation:glowPulse 4s ease-in-out infinite;
+}
+@keyframes glowPulse{
+  0%,100%{opacity:0.6;transform:scale(1)}
+  50%{opacity:1;transform:scale(1.05)}
+}
+.portrait-img{
+  width:260px;height:260px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--bg3),var(--bg2));
+  border:2px solid rgba(123,47,255,0.4);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:4rem;font-weight:800;
+  color:var(--c1);
+  box-shadow:0 0 40px var(--glow2),0 0 80px rgba(0,200,255,0.1);
+  z-index:1;
+}
+.portrait-ring{
+  position:absolute;inset:-12px;
+  border-radius:50%;
+  border:1px solid rgba(0,200,255,0.2);
+  animation:rotateSlow 12s linear infinite;
+}
+.portrait-ring::before{
+  content:'';position:absolute;top:-3px;left:50%;
+  width:6px;height:6px;border-radius:50%;
+  background:var(--c1);box-shadow:0 0 10px var(--c1);
+  transform:translateX(-50%);
+}
+@keyframes rotateSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.about-stats-row{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;
+  margin-top:2.5rem;
+}
+.stat-card{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:12px;padding:1.2rem;
+  backdrop-filter:blur(12px);
+  text-align:center;
+  transition:border-color 0.3s,box-shadow 0.3s;
+}
+.stat-card:hover{
+  border-color:rgba(0,200,255,0.35);
+  box-shadow:0 0 20px rgba(0,200,255,0.1);
+}
+.stat-num{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;
+  font-size:2rem;
+  background:linear-gradient(135deg,var(--c1),var(--c3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  display:block;
+}
+.stat-label{
+  font-size:0.72rem;color:var(--muted);
+  letter-spacing:0.06em;text-transform:uppercase;
+  margin-top:0.2rem;
+}
+.about-text p{
+  color:var(--muted);line-height:1.8;margin-bottom:1.2rem;
+  font-size:0.97rem;
+}
+.about-text p strong{color:var(--text)}
+.about-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem}
+.tag{
+  padding:0.35rem 0.8rem;
+  background:rgba(123,47,255,0.1);
+  border:1px solid rgba(123,47,255,0.25);
+  border-radius:50px;font-size:0.75rem;
+  color:var(--c3);letter-spacing:0.04em;
+}
+
+/* PROCESS */
+#process{padding:7rem 5%;max-width:1200px;margin:0 auto}
+.process-timeline{
+  position:relative;margin-top:4rem;
+  display:flex;flex-direction:column;gap:0;
+}
+.process-timeline::before{
+  content:'';
+  position:absolute;left:32px;top:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom,var(--c2),var(--c1),transparent);
+}
+.process-step{
+  display:grid;grid-template-columns:80px 1fr;gap:2rem;
+  align-items:flex-start;padding:0 0 3.5rem;
+  opacity:0;transform:translateX(-30px);
+  transition:opacity 0.6s,transform 0.6s;
+}
+.process-step.visible{opacity:1;transform:translateX(0)}
+.step-num{
+  width:64px;height:64px;border-radius:50%;
+  background:var(--bg3);
+  border:2px solid var(--c2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.1rem;
+  color:var(--c1);position:relative;z-index:1;
+  box-shadow:0 0 20px var(--glow2);
+  flex-shrink:0;
+  transition:box-shadow 0.3s,border-color 0.3s;
+}
+.process-step:hover .step-num{
+  box-shadow:0 0 35px var(--glow1);
+  border-color:var(--c1);
+}
+.step-content{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.8rem;
+  backdrop-filter:blur(12px);
+  transition:border-color 0.3s,box-shadow 0.3s,transform 0.3s;
+}
+.process-step:hover .step-content{
+  border-color:rgba(0,200,255,0.3);
+  box-shadow:0 0 30px rgba(0,200,255,0.08);
+  transform:translateX(6px);
+}
+.step-title{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.15rem;
+  color:var(--text);margin-bottom:0.6rem;
+}
+.step-desc{color:var(--muted);font-size:0.9rem;line-height:1.7}
+.step-chips{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1rem}
+.step-chip{
+  padding:0.2rem 0.6rem;
+  background:rgba(0,200,255,0.07);
+  border:1px solid rgba(0,200,255,0.15);
+  border-radius:4px;font-size:0.72rem;
+  color:var(--c1);
+  font-family:'JetBrains Mono',monospace;
+}
+
+/* REVIEWS */
+#reviews{overflow:hidden;padding:7rem 0;max-width:none}
+.reviews-header{max-width:1200px;margin:0 auto;padding:0 5%;margin-bottom:3rem}
+.reviews-track-wrap{position:relative}
+.reviews-track-wrap::before,.reviews-track-wrap::after{
+  content:'';position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none;
+}
+.reviews-track-wrap::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.reviews-track-wrap::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.reviews-track{
+  display:flex;gap:1.5rem;
+  animation:scrollTrack 40s linear infinite;
+  width:max-content;
+}
+.reviews-track:hover{animation-play-state:paused}
+@keyframes scrollTrack{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+.review-card{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.8rem;width:320px;flex-shrink:0;
+  backdrop-filter:blur(16px);
+  transition:border-color 0.3s,box-shadow 0.3s,transform 0.3s;
+  cursor:default;
+}
+.review-card:hover{
+  border-color:rgba(0,200,255,0.3);
+  box-shadow:0 0 30px rgba(0,200,255,0.1);
+  transform:translateY(-4px);
+}
+.review-top{
+  display:flex;align-items:center;gap:0.8rem;
+  margin-bottom:1.2rem;
+}
+.review-avatar{
+  width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,var(--c2),var(--c1));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:0.85rem;color:#fff;flex-shrink:0;
+}
+.review-info{flex:1;min-width:0}
+.review-name{font-weight:600;font-size:0.9rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.review-role{font-size:0.75rem;color:var(--muted);display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap}
+.role-badge{
+  padding:0.15rem 0.4rem;
+  background:rgba(123,47,255,0.15);
+  border:1px solid rgba(123,47,255,0.25);
+  border-radius:3px;font-size:0.65rem;
+  color:var(--c3);font-weight:600;letter-spacing:0.04em;
+}
+.review-stars{
+  display:flex;gap:2px;margin-bottom:0.8rem;
+}
+.review-stars span{color:#FFD700;font-size:0.85rem}
+.review-text{
+  color:var(--muted);font-size:0.87rem;line-height:1.7;
+  font-style:italic;
+}
+.review-text::before{content:'"';color:var(--c1);font-size:1.5rem;line-height:1}
+
+/* MARKET INSIGHTS */
+#insights{padding:7rem 5%;max-width:1200px;margin:0 auto}
+.insights-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:1.5rem;margin-top:3rem;
+}
+.insight-card{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:2rem;
+  backdrop-filter:blur(12px);
+  transition:all 0.3s;
+  position:relative;overflow:hidden;
+  cursor:default;
+}
+.insight-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--glow2),transparent 60%);
+  opacity:0;transition:opacity 0.3s;
+}
+.insight-card:hover::before{opacity:1}
+.insight-card:hover{
+  border-color:rgba(0,200,255,0.3);
+  transform:translateY(-6px);
+  box-shadow:0 20px 40px rgba(0,0,0,0.3),0 0 30px rgba(0,200,255,0.08);
+}
+.insight-icon{font-size:1.8rem;margin-bottom:1rem}
+.insight-title{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1rem;
+  color:var(--text);margin-bottom:0.6rem;
+}
+.insight-body{color:var(--muted);font-size:0.85rem;line-height:1.7}
+.insight-data{
+  margin-top:1.2rem;display:flex;flex-direction:column;gap:0.5rem;
+}
+.insight-bar-row{
+  display:flex;align-items:center;gap:0.7rem;font-size:0.78rem;
+}
+.insight-bar-label{color:var(--muted);width:100px;flex-shrink:0}
+.insight-bar-track{
+  flex:1;height:4px;
+  background:rgba(255,255,255,0.06);
+  border-radius:4px;overflow:hidden;
+}
+.insight-bar-fill{
+  height:100%;border-radius:4px;
+  background:linear-gradient(90deg,var(--c2),var(--c1));
+  transition:width 1.2s ease;width:0;
+}
+.insight-val{color:var(--c1);font-weight:600;font-size:0.78rem;width:30px;text-align:right}
+
+/* CASE STUDIES */
+#casestudies{padding:7rem 5%;max-width:1200px;margin:0 auto}
+.cases-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+  gap:1.8rem;margin-top:3rem;
+}
+.case-card{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  backdrop-filter:blur(12px);
+  transition:all 0.3s;
+  position:relative;
+}
+.case-card:hover{
+  border-color:rgba(123,47,255,0.4);
+  box-shadow:0 0 40px var(--glow2);
+  transform:translateY(-4px);
+}
+.case-header{
+  padding:1.5rem 1.8rem;
+  background:linear-gradient(135deg,rgba(123,47,255,0.15),rgba(0,200,255,0.05));
+  border-bottom:1px solid var(--border);
+}
+.case-type{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--c1);margin-bottom:0.4rem;
+}
+.case-title{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.05rem;color:var(--text);
+}
+.case-body{padding:1.8rem}
+.case-row{margin-bottom:1rem}
+.case-row-label{
+  font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--c2);margin-bottom:0.3rem;font-weight:600;
+}
+.case-row-val{color:var(--muted);font-size:0.87rem;line-height:1.6}
+.case-result{
+  margin-top:1.5rem;padding-top:1.2rem;
+  border-top:1px solid var(--border);
+  background:rgba(0,255,178,0.04);
+  border-radius:8px;padding:0.8rem 1rem;
+}
+.case-result-label{
+  font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;
+  color:var(--c4);margin-bottom:0.3rem;font-weight:600;
+}
+.case-result-val{color:var(--text);font-size:0.87rem;font-weight:500}
+
+/* REALITY SECTION */
+#reality{
+  padding:7rem 5%;max-width:1200px;margin:0 auto;
+}
+.reality-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1.2rem;margin-top:3rem;
+}
+.reality-card{
+  background:var(--glass);
+  border:1px solid rgba(255,100,100,0.12);
+  border-radius:var(--radius);
+  padding:1.5rem;
+  backdrop-filter:blur(12px);
+  transition:all 0.3s;
+}
+.reality-card:hover{
+  border-color:rgba(255,100,100,0.25);
+  box-shadow:0 0 20px rgba(255,80,80,0.08);
+  transform:translateY(-3px);
+}
+.reality-icon{font-size:1.5rem;margin-bottom:0.8rem}
+.reality-title{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.95rem;
+  color:var(--text);margin-bottom:0.5rem;
+}
+.reality-desc{color:var(--muted);font-size:0.83rem;line-height:1.7}
+.reality-cta-wrap{
+  margin-top:3rem;
+  background:linear-gradient(135deg,rgba(123,47,255,0.15),rgba(0,200,255,0.08));
+  border:1px solid rgba(123,47,255,0.25);
+  border-radius:var(--radius);padding:2.5rem;
+  text-align:center;
+}
+.reality-cta-title{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.6rem;
+  margin-bottom:0.8rem;
+}
+.reality-cta-title em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--c1),var(--c3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.reality-cta-sub{color:var(--muted);margin-bottom:1.8rem;font-size:0.93rem}
+
+/* CONTACT */
+#contact{
+  padding:7rem 5%;max-width:1200px;margin:0 auto;
+}
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;
+  margin-top:3rem;align-items:start;
+}
+.contact-left p{color:var(--muted);line-height:1.8;font-size:0.95rem;margin-bottom:2rem}
+.contact-links{display:flex;flex-direction:column;gap:1rem}
+.contact-link{
+  display:flex;align-items:center;gap:1rem;
+  padding:1rem 1.2rem;
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:12px;
+  text-decoration:none;color:var(--text);
+  transition:all 0.3s;
+  backdrop-filter:blur(12px);
+  group:true;
+}
+.contact-link:hover{
+  border-color:rgba(0,200,255,0.35);
+  box-shadow:0 0 20px rgba(0,200,255,0.1);
+  transform:translateX(4px);
+  color:var(--c1);
+}
+.contact-icon{
+  width:42px;height:42px;border-radius:10px;
+  background:linear-gradient(135deg,var(--c2),var(--c1));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.contact-link-label{font-size:0.72rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.1rem}
+.contact-link-val{font-weight:600;font-size:0.9rem}
+.contact-form{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:2.5rem;
+  backdrop-filter:blur(12px);
+}
+.form-title{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.2rem;
+  margin-bottom:1.8rem;color:var(--text);
+}
+.form-group{margin-bottom:1.2rem}
+.form-group label{
+  display:block;font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:0.5rem;font-weight:600;
+}
+.form-group input,
+.form-group select,
+.form-group textarea{
+  width:100%;background:rgba(4,8,15,0.6);
+  border:1px solid var(--border);
+  border-radius:8px;padding:0.75rem 1rem;
+  color:var(--text);font-family:'Inter',sans-serif;font-size:0.9rem;
+  outline:none;transition:border-color 0.3s,box-shadow 0.3s;
+  resize:none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+  border-color:rgba(0,200,255,0.4);
+  box-shadow:0 0 12px rgba(0,200,255,0.1);
+}
+.form-group select option{background:var(--bg2);color:var(--text)}
+.form-submit{
+  width:100%;padding:0.9rem;
+  background:linear-gradient(135deg,var(--c2),var(--c1));
+  border:none;border-radius:50px;
+  color:#fff;font-weight:700;font-size:0.92rem;
+  cursor:pointer;letter-spacing:0.04em;
+  transition:box-shadow 0.3s,transform 0.2s;
+  margin-top:0.5rem;
+}
+.form-submit:hover{
+  box-shadow:0 0 30px var(--glow1);transform:translateY(-2px);
+}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--border);
+  padding:2.5rem 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+  max-width:none;
+  background:rgba(4,8,15,0.8);
+}
+.footer-brand{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1rem;
+  background:linear-gradient(90deg,var(--c1),var(--c3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.footer-copy{color:var(--muted);font-size:0.8rem}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{color:var(--muted);font-size:0.82rem;text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:var(--c1)}
+
+/* ANIMATIONS */
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.fade-in{
+  opacity:0;transform:translateY(24px);
+  transition:opacity 0.7s,transform 0.7s;
+}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* TILT CARDS */
+.tilt-card{transform-style:preserve-3d;transition:transform 0.1s}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  #about-wrap{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .radar{display:none}
+  .nav-links{display:none}
+  .nav-burger{display:flex}
+  .nav-links.open{
+    display:flex;flex-direction:column;position:fixed;
+    top:70px;left:0;right:0;background:var(--bg2);
+    padding:2rem;gap:1.5rem;z-index:99;
+    border-bottom:1px solid var(--border);
+  }
+}
+@media(max-width:600px){
+  h2.section-title{font-size:1.8rem}
+  .cases-grid{grid-template-columns:1fr}
+  .insights-grid{grid-template-columns:1fr}
+  .about-stats-row{grid-template-columns:1fr 1fr}
+}
+
+/* ── SCROLL PROGRESS BAR ─────────────────────────────────── */
+#progress-bar{
+  position:fixed;top:0;left:0;height:3px;width:0%;
+  background:linear-gradient(90deg,var(--c2),var(--c1),var(--c4));
+  z-index:200;transition:width 0.1s linear;
+  box-shadow:0 0 10px var(--c1);
+}
+
+/* ── MATRIX CANVAS ───────────────────────────────────────── */
+#matrix-canvas{
+  position:fixed;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;opacity:0.025;
+}
+
+/* ── PARTICLE TRAIL ──────────────────────────────────────── */
+.trail-dot{
+  position:fixed;width:5px;height:5px;border-radius:50%;
+  background:var(--c1);pointer-events:none;z-index:9990;
+  transform:translate(-50%,-50%);
+  animation:trailFade 0.6s ease forwards;
+}
+@keyframes trailFade{
+  0%{opacity:0.8;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(0.1)}
+}
+
+/* ── AI CHAT BUBBLE ──────────────────────────────────────── */
+#ai-bubble{
+  position:fixed;bottom:2rem;right:2rem;z-index:500;
+}
+#ai-btn{
+  width:58px;height:58px;border-radius:50%;
+  background:linear-gradient(135deg,var(--c2),var(--c1));
+  border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;
+  box-shadow:0 0 30px var(--glow2),0 4px 20px rgba(0,0,0,0.4);
+  transition:transform 0.3s,box-shadow 0.3s;
+  position:relative;
+}
+#ai-btn:hover{transform:scale(1.08);box-shadow:0 0 50px var(--glow1)}
+#ai-btn::before{
+  content:'';position:absolute;inset:-4px;border-radius:50%;
+  border:1.5px solid rgba(0,200,255,0.3);
+  animation:rotateSlow 6s linear infinite;
+}
+#ai-btn .ai-dot{
+  position:absolute;top:2px;right:2px;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--c4);border:2px solid var(--bg);
+  box-shadow:0 0 8px var(--c4);
+  animation:blink 1.5s ease-in-out infinite;
+}
+#chat-panel{
+  position:absolute;bottom:70px;right:0;
+  width:320px;
+  background:var(--bg2);
+  border:1px solid rgba(0,200,255,0.2);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 30px rgba(0,200,255,0.08);
+  display:none;
+  flex-direction:column;
+  transform-origin:bottom right;
+  animation:popIn 0.3s ease;
+}
+#chat-panel.open{display:flex}
+@keyframes popIn{
+  from{opacity:0;transform:scale(0.85)}
+  to{opacity:1;transform:scale(1)}
+}
+.chat-header{
+  padding:1rem 1.2rem;
+  background:linear-gradient(135deg,rgba(123,47,255,0.2),rgba(0,200,255,0.1));
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:0.7rem;
+}
+.chat-avatar{
+  width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--c2),var(--c1));
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;font-weight:700;color:#fff;
+  flex-shrink:0;
+}
+.chat-header-info{flex:1}
+.chat-header-name{font-weight:700;font-size:0.88rem;color:var(--text)}
+.chat-header-status{font-size:0.72rem;color:var(--c4);display:flex;align-items:center;gap:0.3rem}
+.chat-header-status::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--c4);animation:blink 1.5s ease-in-out infinite}
+.chat-close{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.1rem;padding:2px;transition:color 0.2s}
+.chat-close:hover{color:var(--text)}
+#chat-messages{
+  padding:1rem;display:flex;flex-direction:column;gap:0.7rem;
+  max-height:260px;overflow-y:auto;
+  scrollbar-width:thin;scrollbar-color:var(--c2) transparent;
+}
+.chat-msg{
+  padding:0.65rem 0.85rem;border-radius:12px;
+  font-size:0.83rem;line-height:1.5;max-width:85%;
+  animation:msgPop 0.3s ease;
+}
+@keyframes msgPop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.chat-msg.bot{
+  background:rgba(0,200,255,0.08);
+  border:1px solid rgba(0,200,255,0.15);
+  color:var(--text);align-self:flex-start;
+  border-bottom-left-radius:4px;
+}
+.chat-msg.user{
+  background:linear-gradient(135deg,rgba(123,47,255,0.25),rgba(0,200,255,0.15));
+  border:1px solid rgba(123,47,255,0.3);
+  color:var(--text);align-self:flex-end;
+  border-bottom-right-radius:4px;
+}
+.chat-typing{
+  display:flex;gap:4px;align-items:center;padding:0.5rem 0.3rem;
+}
+.chat-typing span{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--c1);opacity:0.4;
+  animation:typingBounce 1s ease-in-out infinite;
+}
+.chat-typing span:nth-child(2){animation-delay:0.15s}
+.chat-typing span:nth-child(3){animation-delay:0.3s}
+@keyframes typingBounce{
+  0%,100%{transform:translateY(0);opacity:0.4}
+  50%{transform:translateY(-5px);opacity:1}
+}
+.chat-quick-btns{
+  padding:0.5rem 1rem;display:flex;flex-wrap:wrap;gap:0.4rem;
+  border-top:1px solid var(--border);
+}
+.chat-quick-btn{
+  padding:0.3rem 0.7rem;
+  background:rgba(0,200,255,0.07);
+  border:1px solid rgba(0,200,255,0.2);
+  border-radius:50px;font-size:0.72rem;color:var(--c1);
+  cursor:pointer;transition:all 0.2s;white-space:nowrap;
+}
+.chat-quick-btn:hover{background:rgba(0,200,255,0.15);border-color:var(--c1)}
+.chat-input-row{
+  padding:0.8rem 1rem;
+  border-top:1px solid var(--border);
+  display:flex;gap:0.5rem;
+}
+#chat-input{
+  flex:1;background:rgba(4,8,15,0.6);
+  border:1px solid var(--border);border-radius:50px;
+  padding:0.5rem 0.9rem;color:var(--text);
+  font-family:'Inter',sans-serif;font-size:0.82rem;outline:none;
+  transition:border-color 0.2s;
+}
+#chat-input:focus{border-color:rgba(0,200,255,0.4)}
+#chat-send{
+  width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--c2),var(--c1));
+  border:none;cursor:pointer;font-size:0.9rem;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:box-shadow 0.2s;
+  color:white;
+}
+#chat-send:hover{box-shadow:0 0 15px var(--glow1)}
+
+/* ── SERVICES SECTION ─────────────────────────────────────── */
+.services-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;margin-top:3rem;
+}
+.service-card{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:2rem;
+  backdrop-filter:blur(12px);
+  transition:all 0.35s;
+  position:relative;overflow:hidden;
+}
+.service-card::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--glow2),transparent 50%);
+  opacity:0;transition:opacity 0.35s;pointer-events:none;
+}
+.service-card:hover::after{opacity:1}
+.service-card:hover{
+  border-color:rgba(123,47,255,0.5);
+  box-shadow:0 0 50px var(--glow2),0 20px 40px rgba(0,0,0,0.3);
+  transform:translateY(-6px);
+}
+.service-card.featured{
+  border-color:rgba(0,200,255,0.35);
+  background:linear-gradient(135deg,rgba(0,200,255,0.07),rgba(123,47,255,0.05));
+}
+.service-card.featured::before{
+  content:'MOST POPULAR';
+  position:absolute;top:14px;right:-22px;
+  background:linear-gradient(90deg,var(--c2),var(--c1));
+  font-size:0.6rem;font-weight:700;letter-spacing:0.1em;color:#fff;
+  padding:0.25rem 2rem;transform:rotate(40deg);
+}
+.service-icon{font-size:2rem;margin-bottom:1rem}
+.service-name{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.1rem;
+  color:var(--text);margin-bottom:0.4rem;
+}
+.service-tagline{
+  color:var(--c1);font-size:0.78rem;font-weight:600;
+  letter-spacing:0.06em;text-transform:uppercase;
+  margin-bottom:1rem;
+}
+.service-features{list-style:none;display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.5rem}
+.service-features li{
+  color:var(--muted);font-size:0.85rem;
+  display:flex;align-items:flex-start;gap:0.5rem;line-height:1.5;
+}
+.service-features li::before{content:'→';color:var(--c1);flex-shrink:0;font-size:0.8rem;margin-top:0.1rem}
+.service-cta{
+  display:block;text-align:center;padding:0.7rem 1.5rem;
+  border-radius:50px;font-size:0.82rem;font-weight:700;
+  text-decoration:none;letter-spacing:0.04em;transition:all 0.3s;cursor:pointer;border:none;width:100%;
+}
+.service-cta.outline{
+  background:transparent;color:var(--c1);
+  border:1.5px solid rgba(0,200,255,0.3);
+}
+.service-cta.outline:hover{background:rgba(0,200,255,0.08);border-color:var(--c1);box-shadow:0 0 16px var(--glow1)}
+.service-cta.filled{
+  background:linear-gradient(135deg,var(--c2),var(--c1));color:#fff;
+}
+.service-cta.filled:hover{box-shadow:0 0 30px var(--glow1);transform:translateY(-1px)}
+
+/* ── INDUSTRIES STRIP ─────────────────────────────────────── */
+.industries-strip{
+  padding:4rem 5%;max-width:1200px;margin:0 auto;
+}
+.industries-title{
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1rem;
+  color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;
+  text-align:center;margin-bottom:2rem;
+}
+.industries-scroll{
+  display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;
+}
+.industry-pill{
+  padding:0.5rem 1.2rem;
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:50px;
+  font-size:0.82rem;color:var(--muted);
+  backdrop-filter:blur(8px);
+  transition:all 0.3s;cursor:default;
+  display:flex;align-items:center;gap:0.4rem;
+}
+.industry-pill:hover{
+  border-color:rgba(0,200,255,0.3);
+  color:var(--c1);
+  box-shadow:0 0 15px rgba(0,200,255,0.1);
+}
+
+/* ── TRUST BANNER ─────────────────────────────────────────── */
+.trust-banner{
+  background:rgba(7,13,26,0.92);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:0.85rem 0;overflow:hidden;
+}
+.trust-inner{
+  display:flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;gap:0;
+  max-width:1200px;margin:0 auto;padding:0 5%;
+}
+.trust-item{
+  display:flex;align-items:center;gap:0.45rem;
+  padding:0.3rem 1.1rem;
+  font-size:0.8rem;font-weight:500;
+  color:var(--muted);letter-spacing:0.03em;
+  white-space:nowrap;transition:color 0.2s;
+}
+.trust-item:hover{color:var(--c1)}
+.trust-icon{font-size:0.95rem}
+.trust-sep{width:1px;height:18px;background:var(--border);flex-shrink:0}
+
+/* ── BACK TO TOP ──────────────────────────────────────────── */
+#back-top{
+  position:fixed;bottom:7rem;right:2rem;z-index:490;
+  width:42px;height:42px;border-radius:50%;
+  background:var(--glass);
+  border:1px solid var(--border);
+  color:var(--c1);font-size:1.1rem;font-weight:700;
+  cursor:pointer;backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:all 0.35s;
+}
+#back-top.visible{opacity:1;pointer-events:auto}
+#back-top:hover{
+  background:rgba(0,200,255,0.1);border-color:var(--c1);
+  box-shadow:0 0 20px var(--glow1);transform:translateY(-2px);
+}
+
+/* ── HERO RADIAL OVERLAY ──────────────────────────────────── */
+#hero::after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 50%,rgba(123,47,255,0.13) 0%,transparent 70%),
+    radial-gradient(ellipse 60% 80% at 80% 30%,rgba(0,200,255,0.07) 0%,transparent 70%);
+}
+
+/* ── FOOTER POLISH ─────────────────────────────────────────── */
+footer{background:rgba(4,8,15,0.97)!important;position:relative}
+footer::before{
+  content:'';position:absolute;top:0;left:8%;right:8%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--c2),var(--c1),transparent);
+}
+
+/* ── ACTIVE NAV ───────────────────────────────────────────── */
+.nav-links a.active{color:var(--c1)}
+.nav-links a.active::after{width:100%}
+
+/* ── SECTION POSITION RELATIVE ────────────────────────────── */
+#about,#process,#services,#insights,#casestudies,#reality,#contact{
+  position:relative;
+}
+
+@media(max-width:900px){
+  .trust-sep{display:none}
+  .trust-item{font-size:0.74rem;padding:0.25rem 0.5rem}
+  #back-top{bottom:8rem}
+}
+
+/* ── AVAILABILITY SECTION ─────────────────────────────────── */
+.avail-grid{
+  display:grid;grid-template-columns:1fr 1.4fr;gap:3rem;
+  margin-top:3rem;align-items:center;
+}
+.avail-clock-wrap{
+  background:var(--glass);border:1px solid var(--border);
+  border-radius:var(--radius);padding:2.5rem;
+  backdrop-filter:blur(12px);text-align:center;
+}
+.avail-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--c4);box-shadow:0 0 12px var(--c4);
+  margin:0 auto 1.2rem;animation:blink 1.5s ease-in-out infinite;
+}
+.avail-time{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:2.4rem;font-weight:800;color:var(--text);
+  line-height:1;display:inline;letter-spacing:-0.02em;
+}
+.avail-time span{font-size:1rem;color:var(--c1);font-weight:600;margin-left:2px}
+.avail-dash{display:inline;color:var(--muted);font-size:1.4rem;margin:0 0.4rem;font-weight:300}
+.avail-tz{
+  display:block;margin-top:0.8rem;
+  font-size:0.72rem;color:var(--muted);
+  letter-spacing:0.1em;text-transform:uppercase;
+  font-family:'Inter',sans-serif;font-weight:500;
+}
+.avail-days{
+  display:flex;gap:0.4rem;justify-content:center;
+  flex-wrap:wrap;margin-top:1.5rem;
+}
+.avail-day{
+  padding:0.28rem 0.52rem;border-radius:5px;
+  font-size:0.68rem;font-weight:700;
+  letter-spacing:0.06em;font-family:'Inter',sans-serif;text-transform:uppercase;
+}
+.avail-day.active{
+  background:rgba(0,255,178,0.09);
+  border:1px solid rgba(0,255,178,0.22);color:var(--c4);
+}
+.avail-day.off{
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.05);
+  color:rgba(122,136,171,0.35);
+}
+.avail-info{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.avail-card{
+  background:var(--glass);border:1px solid var(--border);
+  border-radius:12px;padding:1.3rem;
+  backdrop-filter:blur(12px);transition:all 0.3s;
+}
+.avail-card:hover{
+  border-color:rgba(0,200,255,0.25);
+  box-shadow:0 0 18px rgba(0,200,255,0.07);
+  transform:translateY(-2px);
+}
+.avail-card-icon{font-size:1.2rem;margin-bottom:0.5rem}
+.avail-card-title{
+  font-size:0.68rem;font-weight:700;
+  letter-spacing:0.09em;text-transform:uppercase;
+  color:var(--c1);margin-bottom:0.35rem;font-family:'Inter',sans-serif;
+}
+.avail-card-val{color:var(--muted);font-size:0.82rem;line-height:1.6}
+
+@media(max-width:900px){
+  .avail-grid{grid-template-columns:1fr}
+  .avail-info{grid-template-columns:1fr 1fr}
+}
+@media(max-width:500px){
+  .avail-info{grid-template-columns:1fr}
+  .avail-time{font-size:1.9rem}
+}
+
+/* ── CORPORATE FONT OVERRIDES ─────────────────────────────── */
+.section-tag,.hero-badge{font-family:'JetBrains Mono',monospace}
+h2.section-title,.step-title,.service-name,.case-title,
+.insight-title,.reality-title,.form-title,.footer-brand,
+.nav-logo,.avail-time,.avail-card-val,.hero-typing-wrap{
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+body,p,li,input,select,textarea,button,a,.contact-link-val,
+.review-text,.step-desc,.service-features li,.case-row-val,
+.insight-body,.reality-desc{font-family:'Inter',sans-serif}
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div id="progress-bar"></div>
+
+<!-- MATRIX BG -->
+<canvas id="matrix-canvas"></canvas>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- AI CHAT BUBBLE -->
+<div id="ai-bubble">
+  <div id="chat-panel">
+    <div class="chat-header">
+      <div class="chat-avatar">KM</div>
+      <div class="chat-header-info">
+        <div class="chat-header-name">Keval Mothaliya</div>
+        <div class="chat-header-status">Online · Career Advisor</div>
+      </div>
+      <button class="chat-close" onclick="closeChat()">✕</button>
+    </div>
+    <div id="chat-messages"></div>
+    <div class="chat-quick-btns" id="quick-btns">
+      <button class="chat-quick-btn" onclick="quickReply('How do I fix my ATS resume?')">📄 ATS Resume</button>
+      <button class="chat-quick-btn" onclick="quickReply('LinkedIn headline optimization tips')">🔗 LinkedIn SEO</button>
+      <button class="chat-quick-btn" onclick="quickReply('OPT job search strategy')">🛂 OPT Strategy</button>
+      <button class="chat-quick-btn" onclick="quickReply('H1B sponsorship how it works')">📋 H-1B Guide</button>
+      <button class="chat-quick-btn" onclick="quickReply('Canada job market PGWP')">✈ Canada Market</button>
+      <button class="chat-quick-btn" onclick="quickReply('How to negotiate salary offer')">💰 Salary Negotiation</button>
+    </div>
+    <div class="chat-input-row">
+      <input id="chat-input" type="text" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button id="chat-send" onclick="sendChat()">➤</button>
+    </div>
+  </div>
+  <button id="ai-btn" onclick="toggleChat()">
+    <span>💬</span>
+    <div class="ai-dot"></div>
+  </button>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">KM<span style="color:var(--c1)">.</span></div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#insights">Insights</a></li>
+    <li><a href="#casestudies">Case Studies</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Book Consultation</a>
+  <div class="nav-burger" id="nav-burger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="padding:0;max-width:none">
+  <div class="hero-grid"></div>
+  <canvas id="hero-canvas"></canvas>
+
+  <!-- Radar -->
+  <div class="radar">
+    <div class="radar-ring"></div>
+    <div class="radar-ring"></div>
+    <div class="radar-ring"></div>
+    <div class="radar-sweep"></div>
+    <div class="radar-center"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Career Intelligence Advisor</div>
+    <h1 class="hero-title">
+      Helping US & Canadian Candidates
+      <span>Navigate Their Career<br>Journey Smarter.</span>
+    </h1>
+    <div class="hero-sub">
+      Resume Strategy<span>·</span>LinkedIn Branding<span>·</span>Market Positioning<span>·</span>Career Guidance
+    </div>
+    <div class="hero-typing-wrap">
+      <span class="hero-typing-label">Specialized in</span>
+      <span id="typing-text"></span>
+      <span class="cursor-blink"></span>
+    </div>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Book Consultation</a>
+      <a href="#reviews" class="btn-ghost">View Success Stories</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- TRUST BANNER -->
+<div class="trust-banner">
+  <div class="trust-inner">
+    <div class="trust-item"><span class="trust-icon">🎓</span><span>STEM OPT Specialists</span></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><span class="trust-icon">⚡</span><span>US Market Expertise</span></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><span class="trust-icon">✦</span><span>Canada Placement Network</span></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><span class="trust-icon">⚡</span><span>ATS-Certified Resume Strategy</span></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><span class="trust-icon">🏆</span><span>500+ Candidates Guided</span></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><span class="trust-icon">📍</span><span>Axis Careers LLC</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" style="padding-top:7rem;max-width:1200px;margin:0 auto;padding-left:5%;padding-right:5%">
+  <div class="section-tag">About</div>
+  <div id="about-wrap">
+    <div class="about-portrait-wrap">
+      <div class="portrait-glow"></div>
+      <div class="portrait-ring"></div>
+      <div class="portrait-img">KM</div>
+      <div class="about-stats-row" style="margin-top:2rem">
+        <div class="stat-card">
+          <span class="stat-num" data-target="500">0</span>
+          <div class="stat-label">Candidates Guided</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" data-target="300">0</span>
+          <div class="stat-label">LinkedIn Optimizations</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" data-target="25">0</span>
+          <div class="stat-label">Industries Covered</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" data-target="200">0</span>
+          <div class="stat-label">Interview Consultations</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text" style="margin-top:0">
+      <div class="section-tag" style="margin-top:0">Career Intelligence Advisor · Market Positioning Strategist</div>
+      <h2 class="section-title" style="font-size:clamp(1.6rem,3vw,2.2rem)">
+        I don't just find jobs.<br>
+        <em>I engineer careers.</em>
+      </h2>
+      <p>I'm <strong>Keval Mothaliya</strong>, a Career Intelligence Advisor and Market Positioning Strategist based across the <strong>US and Canadian markets</strong>. I work with high-potential candidates — STEM graduates, OPT-EAD holders, and international professionals — to build careers that recruiters can't ignore.</p>
+      <p>My approach goes beyond resume editing. I analyze <strong>market demand, visa pathways, ATS systems, recruiter psychology, and LinkedIn algorithms</strong> to craft a positioning strategy that puts candidates in front of the right opportunities at the right time.</p>
+      <p>Through my work at <strong>Axis Careers</strong>, I've developed a deep specialization in the OPT/STEM-OPT ecosystem — guiding candidates through the nuanced intersections of <strong>work authorization, tech positioning, and employer targeting</strong> across North America.</p>
+      <div class="about-tags">
+        <span class="tag">OPT / STEM-OPT</span>
+        <span class="tag">ATS Optimization</span>
+        <span class="tag">LinkedIn Strategy</span>
+        <span class="tag">H1B Guidance</span>
+        <span class="tag">PGWP / Canada</span>
+        <span class="tag">Tech Placement</span>
+        <span class="tag">Resume Intelligence</span>
+        <span class="tag">Personal Branding</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-tag">How It Works</div>
+  <h2 class="section-title">The <em>5-Step Career</em><br>Intelligence Framework</h2>
+  <div class="process-timeline">
+    <div class="process-step" data-delay="0">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <div class="step-title">Market Evaluation</div>
+        <div class="step-desc">A deep-dive analysis of where you stand in the current job market. We assess your visa status, tech stack alignment, experience gaps, and industry demand signals to build your unique positioning baseline.</div>
+        <div class="step-chips">
+          <span class="step-chip">Visa Analysis</span>
+          <span class="step-chip">Tech Stack Audit</span>
+          <span class="step-chip">Gap Identification</span>
+          <span class="step-chip">Market Demand</span>
+        </div>
+      </div>
+    </div>
+    <div class="process-step" data-delay="100">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <div class="step-title">Resume Intelligence & ATS Optimization</div>
+        <div class="step-desc">Your resume is rebuilt with ATS logic in mind — the right keyword density, formatting architecture, and impact-driven bullet points that pass automated filters and impress human reviewers.</div>
+        <div class="step-chips">
+          <span class="step-chip">ATS Formatting</span>
+          <span class="step-chip">Keyword Mapping</span>
+          <span class="step-chip">Impact Bullets</span>
+          <span class="step-chip">Quantified Results</span>
+        </div>
+      </div>
+    </div>
+    <div class="process-step" data-delay="200">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <div class="step-title">LinkedIn Branding & Profile SEO</div>
+        <div class="step-desc">Transform your LinkedIn profile from passive to magnetic. We optimize your headline, summary, experience, and skills sections for maximum recruiter discoverability and profile visit conversion.</div>
+        <div class="step-chips">
+          <span class="step-chip">Headline Optimization</span>
+          <span class="step-chip">Profile SEO</span>
+          <span class="step-chip">Recruiter Visibility</span>
+          <span class="step-chip">Open to Work Strategy</span>
+        </div>
+      </div>
+    </div>
+    <div class="process-step" data-delay="300">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <div class="step-title">Strategic Job Targeting</div>
+        <div class="step-desc">No spray-and-pray. We identify Tier-1 vendors, direct clients, and sponsorship-friendly firms aligned to your profile. Targeted outreach to companies actively hiring candidates with your authorization type.</div>
+        <div class="step-chips">
+          <span class="step-chip">E-Verify Employers</span>
+          <span class="step-chip">Direct Clients</span>
+          <span class="step-chip">H1B Sponsors</span>
+          <span class="step-chip">LMIA-Exempt (CA)</span>
+        </div>
+      </div>
+    </div>
+    <div class="process-step" data-delay="400">
+      <div class="step-num">05</div>
+      <div class="step-content">
+        <div class="step-title">Interview Readiness & Offer Strategy</div>
+        <div class="step-desc">Behavioral frameworks, technical positioning, and confidence coaching. We don't just get you to the interview — we make sure you close it. Plus offer negotiation and visa compliance guidance.</div>
+        <div class="step-chips">
+          <span class="step-chip">STAR Framework</span>
+          <span class="step-chip">Technical Prep</span>
+          <span class="step-chip">Confidence Coaching</span>
+          <span class="step-chip">Offer Negotiation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SERVICES -->
+<section id="services" style="padding:7rem 5%;max-width:1200px;margin:0 auto">
+  <div class="section-tag fade-in">What I Offer</div>
+  <h2 class="section-title fade-in">Career <em>Advisory</em><br>Services</h2>
+  <p class="fade-in" style="color:var(--muted);max-width:520px;line-height:1.8;margin-top:0.8rem;font-size:0.95rem">
+    From quick resume audits to end-to-end career transformation — choose the level of support that matches your goals.
+  </p>
+  <div class="services-grid">
+    <div class="service-card fade-in tilt-card">
+      <div class="service-icon">🔍</div>
+      <div class="service-name">Career Audit</div>
+      <div class="service-tagline">Diagnose & Discover</div>
+      <ul class="service-features">
+        <li>Full resume gap analysis</li>
+        <li>LinkedIn profile score & critique</li>
+        <li>Work authorization strategy review</li>
+        <li>Target market identification</li>
+        <li>30-min strategy call</li>
+      </ul>
+      <a href="#contact" class="service-cta outline">Start Here →</a>
+    </div>
+    <div class="service-card featured fade-in tilt-card">
+      <div class="service-icon">🚀</div>
+      <div class="service-name">Full Transformation</div>
+      <div class="service-tagline">Most Popular · End-to-End</div>
+      <ul class="service-features">
+        <li>ATS-optimized resume rebuild</li>
+        <li>Complete LinkedIn overhaul + SEO</li>
+        <li>Employer targeting strategy</li>
+        <li>Interview coaching (3 sessions)</li>
+        <li>Offer negotiation support</li>
+        <li>60-day active placement support</li>
+      </ul>
+      <a href="#contact" class="service-cta filled">Book Now →</a>
+    </div>
+    <div class="service-card fade-in tilt-card">
+      <div class="service-icon">🎯</div>
+      <div class="service-name">Interview Mastery</div>
+      <div class="service-tagline">Close Every Offer</div>
+      <ul class="service-features">
+        <li>STAR framework coaching</li>
+        <li>Technical interview prep</li>
+        <li>Behavioral question mastery</li>
+        <li>Mock interviews with feedback</li>
+        <li>Compensation negotiation scripts</li>
+      </ul>
+      <a href="#contact" class="service-cta outline">Get Coached →</a>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES STRIP -->
+<div class="industries-strip fade-in">
+  <div class="industries-title">Industries Covered</div>
+  <div class="industries-scroll">
+    <span class="industry-pill">💻 Software Engineering</span>
+    <span class="industry-pill">🧠 AI / Machine Learning</span>
+    <span class="industry-pill">☁️ Cloud & DevOps</span>
+    <span class="industry-pill">📊 Data Science</span>
+    <span class="industry-pill">🔬 Biotech & Life Sciences</span>
+    <span class="industry-pill">🏥 Healthcare IT</span>
+    <span class="industry-pill">⚙️ Mechanical Engineering</span>
+    <span class="industry-pill">🔌 Electrical Engineering</span>
+    <span class="industry-pill">💰 FinTech & Analytics</span>
+    <span class="industry-pill">🛡️ Cybersecurity</span>
+    <span class="industry-pill">🏗️ Civil & Structural</span>
+    <span class="industry-pill">🔭 Research & Academia</span>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- REVIEWS -->
+<section id="reviews" style="padding:7rem 0;max-width:none">
+  <div class="reviews-header fade-in">
+    <div class="section-tag">Success Stories</div>
+    <h2 class="section-title">What <em>Candidates Say</em></h2>
+  </div>
+  <div class="reviews-track-wrap">
+    <div class="reviews-track" id="reviews-track">
+      <!-- Cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- MARKET INSIGHTS -->
+<section id="insights">
+  <div class="section-tag fade-in">Job Market Intelligence</div>
+  <h2 class="section-title fade-in">The <em>2026 Career</em> Landscape</h2>
+  <p class="fade-in" style="color:var(--muted);max-width:560px;line-height:1.8;margin-top:0.8rem;font-size:0.95rem">
+    Real market data to help you navigate hiring trends, salary benchmarks, and in-demand skills across the US and Canada.
+  </p>
+  <div class="insights-grid">
+    <div class="insight-card tilt-card fade-in">
+      <div class="insight-icon">🏢</div>
+      <div class="insight-title">Top Sponsoring Companies 2026</div>
+      <div class="insight-body">Companies actively sponsoring H1B and supporting OPT-EAD candidates across tech, data, and engineering roles.</div>
+      <div class="insight-data">
+        <div class="insight-bar-row">
+          <span class="insight-bar-label">Amazon</span>
+          <div class="insight-bar-track"><div class="insight-bar-fill" data-w="92"></div></div>
+          <span class="insight-val">92%</span>
+        </div>
+        <div class="insight-bar-row">
+          <span class="insight-bar-label">Google</span>
+          <div class="insight-bar-track"><div class="insight-bar-fill" data-w="88"></div></div>
+          <span class="insight-val">88%</span>
+        </div>
+        <div class="insight-bar-row">
+          <span class="insight-bar-label">Microsoft</span>
+          <div class="insight-bar-track"><div class="insight-bar-fill" data-w="85"></div></div>
+          <span class="insight-val">85%</span>
+        </div>
+        <div class="insight-bar-row">
+          <span class="insight-bar-label">Deloitte</span>
+          <div class="insight-bar-track"><div class="insight-bar-fill" data-w="78"></div></div>
+          <span class="insight-val">78%</span>
+        </div>
+      </div>
+    </div>
+    <div class="insight-card tilt-card fade-in">
+      <div class="insight-icon">🔥</div>
+      <div class="insight-title">Most In-Demand Skills 2026</div>
+      <div class="insight-body">Skill categories with the highest recruiter demand across North American tech markets right now.</div>
+      <div class="insight-data">
+        <div class="insight-bar-row">
+          <span class="insight-bar-label">AI / ML</span>
+          <div class="insight-bar-track"><div class="insight-bar-fill" data-w="96"></div></div>
+          <span class="insight-val">96%</span>
+        </div>
+        <div class="insight-bar-row">
+          <span class="insight-bar-label">Cloud (AWS)</span>
+          <div class="insight-bar-track"><div class="insight-bar-fill" data-w="91"></div></div>
+          <span class="insight-val">91%</span>
+        </div>
+        <div class="insight-bar-row">
+          <span class="insight-bar-label">Data Eng.</span>
+          <div class="insight-bar-track"><div class="insight-bar-fill" data-w="87"></div></div>
+          <span class="insight-val">87%</span>
+        </div>
+        <div class="insight-bar-row">
+          <span class="insight-bar-label">Cybersecurity</span>
+          <div class="insight-bar-track"><div class="insight-bar-fill" data-w="82"></div></div>
+          <span class="insight-val">82%</span>
+        </div>
+      </div>
+    </div>
+    <div class="insight-card tilt-card fade-in">
+      <div class="insight-icon">💰</div>
+      <div class="insight-title">Highest Paying Tech Roles</div>
+      <div class="insight-body">Average total compensation (base + bonus) for STEM roles across the US in 2026.</div>
+      <div class="insight-data">
+        <div class="insight-bar-row">
+          <span class="insight-bar-label">ML Engineer</span>
+          <div class="insight-bar-track"><div class="insight-bar-fill" data-w="95"></div></div>
+          <span class="insight-val">$175k</span>
+        </div>
+        <div class="insight-bar-row">
+          <span class="insight-bar-label">Data Scientist</span>
+          <div class="insight-bar-track"><div class="insight-bar-fill" data-w="86"></div></div>
+          <span class="insight-val">$148k</span>
+        </div>
+        <div class="insight-bar-row">
+          <span class="insight-bar-label">Cloud Architect</span>
+          <div class="insight-bar-track"><div class="insight-bar-fill" data-w="82"></div></div>
+          <span class="insight-val">$162k</span>
+        </div>
+        <div class="insight-bar-row">
+          <span class="insight-bar-label">Data Engineer</span>
+          <div class="insight-bar-track"><div class="insight-bar-fill" data-w="78"></div></div>
+          <span class="insight-val">$138k</span>
+        </div>
+      </div>
+    </div>
+    <div class="insight-card tilt-card fade-in">
+      <div class="insight-icon">🌎</div>
+      <div class="insight-title">US vs Canada Hiring Trends</div>
+      <div class="insight-body">Comparative hiring activity and OPT/PGWP-friendly employer density across major cities.</div>
+      <div class="insight-data">
+        <div class="insight-bar-row">
+          <span class="insight-bar-label">NYC / NJ</span>
+          <div class="insight-bar-track"><div class="insight-bar-fill" data-w="90"></div></div>
+          <span class="insight-val" style="font-size:0.7rem;color:var(--c1)">USA</span>
+        </div>
+        <div class="insight-bar-row">
+          <span class="insight-bar-label">Bay Area</span>
+          <div class="insight-bar-track"><div class="insight-bar-fill" data-w="88"></div></div>
+          <span class="insight-val" style="font-size:0.7rem;color:var(--c1)">USA</span>
+        </div>
+        <div class="insight-bar-row">
+          <span class="insight-bar-label">Toronto</span>
+          <div class="insight-bar-track"><div class="insight-bar-fill" data-w="82"></div></div>
+          <span class="insight-val" style="font-size:0.7rem;color:var(--c3)">CAN</span>
+        </div>
+        <div class="insight-bar-row">
+          <span class="insight-bar-label">Vancouver</span>
+          <div class="insight-bar-track"><div class="insight-bar-fill" data-w="75"></div></div>
+          <span class="insight-val" style="font-size:0.7rem;color:var(--c3)">CAN</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CASE STUDIES -->
+<section id="casestudies">
+  <div class="section-tag fade-in">Portfolio</div>
+  <h2 class="section-title fade-in">Career <em>Transformation</em><br>Case Studies</h2>
+  <div class="cases-grid">
+    <div class="case-card tilt-card fade-in">
+      <div class="case-header">
+        <div class="case-type">Case Study 01 · OPT-EAD</div>
+        <div class="case-title">Data Scientist — Texas, USA</div>
+      </div>
+      <div class="case-body">
+        <div class="case-row">
+          <div class="case-row-label">Challenge</div>
+          <div class="case-row-val">MS Data Science graduate with strong Python/ML skills but zero US work experience. Resume buried in ATS. 3 months no responses. OPT clock ticking.</div>
+        </div>
+        <div class="case-row">
+          <div class="case-row-label">Strategy</div>
+          <div class="case-row-val">Full resume rebuild with ATS keyword mapping. LinkedIn headline + summary optimized for "Data Scientist OPT available" searches. Targeted E-Verify consulting firms in Dallas/Houston.</div>
+        </div>
+        <div class="case-row">
+          <div class="case-row-label">LinkedIn Optimization</div>
+          <div class="case-row-val">Profile views increased 4× in 2 weeks. Recruiter InMail volume rose from 0 to 12 per week post-optimization.</div>
+        </div>
+        <div class="case-result">
+          <div class="case-result-label">✦ Result</div>
+          <div class="case-result-val">Placed in 19 days at Quantify Analytics, Dallas. $95k base + STEM-OPT extension pathway secured.</div>
+        </div>
+      </div>
+    </div>
+    <div class="case-card tilt-card fade-in">
+      <div class="case-header">
+        <div class="case-type">Case Study 02 · STEM-OPT</div>
+        <div class="case-title">Bioinformatician — Toronto, Canada</div>
+      </div>
+      <div class="case-body">
+        <div class="case-row">
+          <div class="case-row-label">Challenge</div>
+          <div class="case-row-val">Niche biotech profile. US market rejections citing "no sponsorship." PGWP holder targeting Canada but unsure how to position US biotech experience for Canadian pharma firms.</div>
+        </div>
+        <div class="case-row">
+          <div class="case-row-label">Strategy</div>
+          <div class="case-row-val">Pivoted resume narrative from "research-heavy" to "clinical data pipeline" framing. Identified LMIA-exempt biotech employers in Toronto's MaRS Discovery District cluster.</div>
+        </div>
+        <div class="case-row">
+          <div class="case-row-label">LinkedIn Optimization</div>
+          <div class="case-row-val">Repositioned as "Bioinformatics Data Engineer" — broader searchability. 3 recruiter calls within 1 week of updated profile going live.</div>
+        </div>
+        <div class="case-result">
+          <div class="case-result-label">✦ Result</div>
+          <div class="case-result-val">Placed at MapleGenomics Inc., Toronto in 28 days. Contract-to-hire with PR pathway through Express Entry.</div>
+        </div>
+      </div>
+    </div>
+    <div class="case-card tilt-card fade-in">
+      <div class="case-header">
+        <div class="case-type">Case Study 03 · OPT</div>
+        <div class="case-title">Mechanical Engineer — Michigan, USA</div>
+      </div>
+      <div class="case-body">
+        <div class="case-row">
+          <div class="case-row-label">Challenge</div>
+          <div class="case-row-val">Mechanical engineering on OPT is notoriously difficult. Most staffing firms refuse hardware profiles. 60 applications, 0 interviews. Engineering-specific E-Verify employers are rare.</div>
+        </div>
+        <div class="case-row">
+          <div class="case-row-label">Strategy</div>
+          <div class="case-row-val">Identified automotive-adjacent OEM suppliers in Michigan/Ohio corridor with E-Verify status. Resume reframed around CAD + FEA software proficiency. Added hybrid "Product Engineer" positioning.</div>
+        </div>
+        <div class="case-row">
+          <div class="case-row-label">LinkedIn Optimization</div>
+          <div class="case-row-val">Skills section overhauled with SolidWorks, ANSYS, GD&T endorsements. Profile aligned to "STEM-eligible" framing for automotive sector recruiters.</div>
+        </div>
+        <div class="case-result">
+          <div class="case-result-label">✦ Result</div>
+          <div class="case-result-val">Placed at InnovaMotion Engineering, Michigan in 23 days. 12-month OPT, STEM-eligible company confirmed.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- REALITY SECTION -->
+<section id="reality">
+  <div class="section-tag fade-in">Market Reality</div>
+  <h2 class="section-title fade-in">The Reality of the<br><em>2026 Job Market</em></h2>
+  <p class="fade-in" style="color:var(--muted);max-width:560px;line-height:1.8;margin-top:0.8rem;font-size:0.95rem">
+    The hiring landscape has fundamentally shifted. If you're not aware of these forces working against you, your job search will stall — no matter how qualified you are.
+  </p>
+  <div class="reality-grid">
+    <div class="reality-card fade-in">
+      <div class="reality-icon">🤖</div>
+      <div class="reality-title">AI Is Filtering Your Resume First</div>
+      <div class="reality-desc">Over 75% of resumes are eliminated by ATS software before a human ever sees them. If your formatting, keywords, or structure are off — you're invisible.</div>
+    </div>
+    <div class="reality-card fade-in">
+      <div class="reality-icon">📊</div>
+      <div class="reality-title">LinkedIn Is Saturated</div>
+      <div class="reality-desc">Millions of profiles, same keywords, same headlines. Recruiters spend an average of 7 seconds on a profile. Positioning is everything. Generic = ignored.</div>
+    </div>
+    <div class="reality-card fade-in">
+      <div class="reality-icon">🛂</div>
+      <div class="reality-title">Visa Complexity Kills Applications</div>
+      <div class="reality-desc">OPT, STEM-OPT, H1B, PGWP — many recruiters don't understand these. If you can't communicate your work authorization clearly, employers opt out.</div>
+    </div>
+    <div class="reality-card fade-in">
+      <div class="reality-icon">🎯</div>
+      <div class="reality-title">Most People Target Wrong</div>
+      <div class="reality-desc">Applying to 200 random jobs is not a strategy. Sponsorship-ready firms, E-Verify employers, and OPT-friendly companies are a specific, identifiable subset.</div>
+    </div>
+    <div class="reality-card fade-in">
+      <div class="reality-icon">🪪</div>
+      <div class="reality-title">Personal Brand Is Non-Negotiable</div>
+      <div class="reality-desc">In 2026, your digital presence IS your first impression. Candidates with optimized LinkedIn profiles receive 3× more recruiter outreach than those without.</div>
+    </div>
+    <div class="reality-card fade-in">
+      <div class="reality-icon">⏱️</div>
+      <div class="reality-title">Time Windows Are Shrinking</div>
+      <div class="reality-desc">OPT timelines are unforgiving. STEM extensions don't wait. Every week without a strategic job search plan is a week burned off your authorization clock.</div>
+    </div>
+  </div>
+  <div class="reality-cta-wrap fade-in">
+    <div class="reality-cta-title">Ready to Stop Applying and <em>Start Positioning?</em></div>
+    <div class="reality-cta-sub">Let's build a career strategy that puts you in front of the right decision-makers — with the right story.</div>
+    <a href="#contact" class="btn-primary">Book a Free Consultation</a>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- AVAILABILITY -->
+<section id="availability" style="padding:5rem 5%;max-width:1200px;margin:0 auto">
+  <div class="section-tag fade-in">Availability</div>
+  <h2 class="section-title fade-in">When I'm <em>Active & Available</em></h2>
+  <div class="avail-grid fade-in">
+    <div class="avail-main">
+      <div class="avail-clock-wrap">
+        <div class="avail-clock">
+          <div class="avail-dot"></div>
+          <div class="avail-time">7:30 <span>AM</span></div>
+          <div class="avail-dash">—</div>
+          <div class="avail-time">4:30 <span>PM</span></div>
+          <div class="avail-tz">Eastern Time (EST)</div>
+        </div>
+        <div class="avail-days">
+          <span class="avail-day active">Mon</span>
+          <span class="avail-day active">Tue</span>
+          <span class="avail-day active">Wed</span>
+          <span class="avail-day active">Thu</span>
+          <span class="avail-day active">Fri</span>
+          <span class="avail-day off">Sat</span>
+          <span class="avail-day off">Sun</span>
+        </div>
+      </div>
+    </div>
+    <div class="avail-info">
+      <div class="avail-card">
+        <div class="avail-card-icon">⚡</div>
+        <div class="avail-card-title">Response Time</div>
+        <div class="avail-card-val">Within 2–4 hours during active hours</div>
+      </div>
+      <div class="avail-card">
+        <div class="avail-card-icon">🌍</div>
+        <div class="avail-card-title">Timezone Coverage</div>
+        <div class="avail-card-val">EST · CST · PST · IST — all accommodated</div>
+      </div>
+      <div class="avail-card">
+        <div class="avail-card-icon">📧</div>
+        <div class="avail-card-title">After Hours</div>
+        <div class="avail-card-val">Email always open — reply next business morning</div>
+      </div>
+      <div class="avail-card">
+        <div class="avail-card-icon">📅</div>
+        <div class="avail-card-title">Consultations</div>
+        <div class="avail-card-val">Scheduled sessions available across US & Canada time zones</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag fade-in">Get In Touch</div>
+  <h2 class="section-title fade-in">Let's Build Your<br><em>Career Strategy</em></h2>
+  <div class="contact-grid">
+    <div class="contact-left fade-in">
+      <p>Whether you're an OPT candidate frustrated by rejections, a STEM professional unsure how to position your skills, or someone navigating the US-Canada job market — I'm here to help you build a strategic plan that works.</p>
+      <div class="contact-links">
+        <a href="mailto:keval@axiscareers.us" class="contact-link">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-val">keval@axiscareers.us</div>
+          </div>
+        </a>
+        <a href="tel:+13078888214" class="contact-link">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-link-label">Phone (Call Only)</div>
+            <div class="contact-link-val">+1 307 888 8214</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/keval9927/" target="_blank" class="contact-link">
+          <div class="contact-icon">🔗</div>
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-val">linkedin.com/in/keval9927</div>
+          </div>
+        </a>
+        <a href="https://axiscareers.us" target="_blank" class="contact-link">
+          <div class="contact-icon">🌐</div>
+          <div>
+            <div class="contact-link-label">Company Website</div>
+            <div class="contact-link-val">axiscareers.us</div>
+          </div>
+        </a>
+      </div>
+      <div style="margin-top:1.5rem;padding:1rem 1.2rem;background:rgba(0,255,178,0.05);border:1px solid rgba(0,255,178,0.15);border-radius:10px">
+        <div style="font-size:0.72rem;color:var(--c4);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.3rem;font-weight:600">🟢 Currently Available</div>
+        <div style="color:var(--muted);font-size:0.85rem">Accepting consultations across USA & Canada time zones. Response within 24 hours.</div>
+      </div>
+    </div>
+    <div class="contact-form fade-in">
+      <div class="form-title">Start Your Career Strategy Session</div>
+
+      <!-- ✅ SUCCESS STATE (hidden by default) -->
+      <div id="form-success" style="display:none;text-align:center;padding:2.5rem 1rem">
+        <div style="font-size:3rem;margin-bottom:1rem">✅</div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.2rem;color:var(--c4);margin-bottom:0.6rem">Message Received!</div>
+        <div style="color:var(--muted);font-size:0.88rem;line-height:1.7">Thanks for reaching out. Keval will respond within <strong style="color:var(--text)">24 hours</strong> at the email you provided.</div>
+        <button onclick="resetForm()" style="margin-top:1.5rem;background:transparent;border:1px solid var(--border);color:var(--muted);padding:0.5rem 1.2rem;border-radius:50px;cursor:pointer;font-size:0.8rem;transition:all 0.2s" onmouseover="this.style.borderColor='var(--c1)';this.style.color='var(--c1)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">Send another message</button>
+      </div>
+
+      <!-- 📋 FORM FIELDS -->
+      <div id="form-fields">
+        <div class="form-group">
+          <label for="f-name">Full Name <span style="color:#ff6b6b">*</span></label>
+          <input id="f-name" name="name" type="text" placeholder="Your full name" required>
+        </div>
+        <div class="form-group">
+          <label for="f-email">Email Address <span style="color:#ff6b6b">*</span></label>
+          <input id="f-email" name="email" type="email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="f-phone">Phone Number</label>
+          <input id="f-phone" name="phone" type="tel" placeholder="+1 (000) 000-0000">
+        </div>
+        <div class="form-group">
+          <label for="f-visa">Work Authorization <span style="color:#ff6b6b">*</span></label>
+          <select id="f-visa" name="work_authorization" required>
+            <option value="">Select your status...</option>
+            <option>F-1 OPT (Active EAD)</option>
+            <option>STEM-OPT Extension</option>
+            <option>H-1B Holder</option>
+            <option>PGWP (Canada)</option>
+            <option>TN Visa</option>
+            <option>Green Card / US Citizen</option>
+            <option>Canadian PR / Citizen</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="f-role">Target Role <span style="color:#ff6b6b">*</span></label>
+          <input id="f-role" name="target_role" type="text" placeholder="e.g. Data Scientist, ML Engineer..." required>
+        </div>
+        <div class="form-group">
+          <label for="f-linkedin">LinkedIn Profile URL</label>
+          <input id="f-linkedin" name="linkedin_url" type="url" placeholder="https://linkedin.com/in/yourprofile">
+        </div>
+        <div class="form-group">
+          <label for="f-msg">Tell me about your situation <span style="color:#ff6b6b">*</span></label>
+          <textarea id="f-msg" name="message" rows="4" placeholder="What's your biggest challenge right now? Where are you in your job search?" required></textarea>
+        </div>
+
+        <!-- Error message -->
+        <div id="form-error" style="display:none;margin-bottom:0.8rem;padding:0.7rem 1rem;background:rgba(255,80,80,0.08);border:1px solid rgba(255,80,80,0.25);border-radius:8px;color:#ff8080;font-size:0.83rem"></div>
+
+        <button class="form-submit" id="form-btn" onclick="handleSubmit(event)">
+          <span id="btn-text">Send Message →</span>
+          <span id="btn-spinner" style="display:none">Sending…</span>
+        </button>
+        <div style="margin-top:0.8rem;font-size:0.72rem;color:var(--muted);text-align:center;opacity:0.7">
+          🔒 Your information is private and will only be used to respond to your enquiry.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BACK TO TOP -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Keval Mothaliya</div>
+  <div class="footer-copy">© 2026 · Career Intelligence Advisor · Axis Careers LLC</div>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/keval9927/" target="_blank">LinkedIn</a>
+    <a href="https://axiscareers.us" target="_blank">Axis Careers</a>
+    <a href="mailto:keval@axiscareers.us">Email</a>
+  </div>
+</footer>
+
+<script>
+// ── CURSOR ──────────────────────────────────────────────────
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx-6+'px';cursor.style.top=my-6+'px';
+});
+(function animRing(){
+  rx+=(mx-rx-18)*0.12;
+  ry+=(my-ry-18)*0.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('a,button,.contact-link').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.transform='scale(2)';
+    ring.style.transform='scale(1.5)';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.transform='scale(1)';
+    ring.style.transform='scale(1)';
+  });
+});
+
+// ── CANVAS PARTICLES ─────────────────────────────────────────
+const canvas=document.getElementById('hero-canvas');
+const ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+resize();window.addEventListener('resize',resize);
+
+class Particle{
+  constructor(){this.reset()}
+  reset(){
+    this.x=Math.random()*W;
+    this.y=Math.random()*H;
+    this.r=Math.random()*1.5+0.3;
+    this.vx=(Math.random()-0.5)*0.4;
+    this.vy=(Math.random()-0.5)*0.4;
+    this.a=Math.random()*0.6+0.1;
+    this.color=Math.random()>0.5?'0,200,255':'123,47,255';
+  }
+  update(){
+    this.x+=this.vx;this.y+=this.vy;
+    if(this.x<0||this.x>W||this.y<0||this.y>H)this.reset();
+  }
+  draw(){
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${this.color},${this.a})`;
+    ctx.fill();
+  }
+}
+
+for(let i=0;i<180;i++)particles.push(new Particle());
+
+let mouseX=W/2,mouseY=H/2;
+canvas.addEventListener('mousemove',e=>{mouseX=e.clientX;mouseY=e.clientY});
+
+function connectParticles(){
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x;
+      const dy=particles[i].y-particles[j].y;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<120){
+        ctx.beginPath();
+        ctx.strokeStyle=`rgba(0,200,255,${0.12*(1-dist/120)})`;
+        ctx.lineWidth=0.5;
+        ctx.moveTo(particles[i].x,particles[i].y);
+        ctx.lineTo(particles[j].x,particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function animParticles(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p=>{p.update();p.draw()});
+  connectParticles();
+  requestAnimationFrame(animParticles);
+}
+animParticles();
+
+// ── TYPING ANIMATION ──────────────────────────────────────────
+const words=['OPT-EAD Candidates','STEM Professionals','Biotech Talent','Data Scientists','Mechanical Engineers','Cloud Engineers','Healthcare Analysts'];
+let wi=0,ci=0,del=false;
+const typEl=document.getElementById('typing-text');
+function type(){
+  const w=words[wi];
+  if(!del){
+    typEl.textContent=w.slice(0,++ci);
+    if(ci===w.length){del=true;setTimeout(type,1600);return}
+    setTimeout(type,80);
+  }else{
+    typEl.textContent=w.slice(0,--ci);
+    if(ci===0){del=false;wi=(wi+1)%words.length;setTimeout(type,400);return}
+    setTimeout(type,40);
+  }
+}
+type();
+
+// ── COUNTER ANIMATION ──────────────────────────────────────────
+function animCounter(el,target){
+  let cur=0;
+  const step=Math.ceil(target/60);
+  const t=setInterval(()=>{
+    cur=Math.min(cur+step,target);
+    el.textContent=cur+(target>=100?'+':'');
+    if(cur>=target)clearInterval(t);
+  },25);
+}
+const counterObs=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      const el=en.target;
+      const t=parseInt(el.dataset.target);
+      animCounter(el,t);
+      counterObs.unobserve(el);
+    }
+  });
+},{threshold:0.5});
+document.querySelectorAll('[data-target]').forEach(el=>counterObs.observe(el));
+
+// ── SCROLL FADE IN ──────────────────────────────────────────
+const fadeObs=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){en.target.classList.add('visible');fadeObs.unobserve(en.target)}
+  });
+},{threshold:0.15});
+document.querySelectorAll('.fade-in').forEach(el=>fadeObs.observe(el));
+
+// ── PROCESS STEP REVEAL ──────────────────────────────────────
+const stepObs=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      const delay=en.target.dataset.delay||0;
+      setTimeout(()=>en.target.classList.add('visible'),parseInt(delay));
+      stepObs.unobserve(en.target);
+    }
+  });
+},{threshold:0.2});
+document.querySelectorAll('.process-step').forEach(el=>stepObs.observe(el));
+
+// ── INSIGHT BARS ──────────────────────────────────────────────
+const barObs=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      en.target.querySelectorAll('.insight-bar-fill').forEach(bar=>{
+        bar.style.width=bar.dataset.w+'%';
+      });
+      barObs.unobserve(en.target);
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.insight-card').forEach(el=>barObs.observe(el));
+
+// ── 3D TILT ──────────────────────────────────────────────────
+document.querySelectorAll('.tilt-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-0.5;
+    const y=(e.clientY-r.top)/r.height-0.5;
+    card.style.transform=`perspective(600px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateZ(4px)`;
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='perspective(600px) rotateY(0) rotateX(0) translateZ(0)';
+  });
+});
+
+// ── REVIEWS DATA + RENDER ─────────────────────────────────────
+const reviews=[
+  {name:'Ananya Mehta',role:'Software Developer · San Jose, CA',badge:'OPT',avatar:'AM',text:'Keval understood the struggles international students face on OPT. He found me a role before my OPT start date — incredibly strategic and empathetic.'},
+  {name:'Siddharth Gupta',role:'Cloud Architect · New York, NY',badge:'STEM-OPT',avatar:'SG',text:'He matched not just the role but the long-term visa pathway I needed. My STEM-OPT placement came with structured H-1B sponsorship. Very strategic recruiter.'},
+  {name:'Kavya Murthy',role:'QA Engineer · Toronto, Canada',badge:'PGWP',avatar:'KM',text:'Cross-border placements are complicated but Keval handled everything smoothly. My LinkedIn visibility doubled within two weeks of his optimization.'},
+  {name:'Rahul Pillai',role:'DevOps Engineer · Austin, TX',badge:'STEM-OPT',avatar:'RP',text:'After being rejected by multiple recruiters, Keval was a breath of fresh air. He specifically knows which companies to target for OPT profiles. Placed within 3 weeks.'},
+  {name:'Priya Raghunathan',role:'Java Developer · Chicago, IL',badge:'OPT',avatar:'PR',text:'Keval restructured my resume and LinkedIn profile completely. The recruiter calls started coming in within days. My profile views went from 20 to 200+ per week.'},
+  {name:'Rohan Desai',role:'Full Stack Engineer · Toronto, Canada',badge:'PGWP',avatar:'RD',text:'I had dual work authorization and wasn\'t sure which market to pursue. Keval mapped out both options clearly and found me an excellent role in Toronto.'},
+  {name:'Ishita Shah',role:'BI Analyst · Chicago, IL',badge:'OPT',avatar:'IS',text:'Keval\'s transparency stood out — always honest about timelines and employer expectations. No false promises. Real guidance and real results. He placed my cousin too.'},
+  {name:'Deepa Srinivasan',role:'Data Scientist · Seattle, WA',badge:'USC',avatar:'DS',text:'Keval positioned my skills front and center, cutting through implicit bias. Within two weeks I had multiple offers from top tech companies. Exceptional service.'},
+  {name:'Arjun Venkatesh',role:'Data Engineer · New York, NY',badge:'STEM-OPT',avatar:'AV',text:'Finding an E-Verify employer for STEM-OPT felt impossible. Keval understood my background deeply and connected me with a top-tier data engineering role.'},
+  {name:'Nidhi Kulkarni',role:'Embedded Engineer · Austin, TX',badge:'OPT',avatar:'NK',text:'Hardware on OPT is extremely difficult. Most recruiters gave up on me. Keval specifically targeted E-Verify hardware firms and landed me an interview within days.'},
+];
+
+function buildReviews(){
+  const track=document.getElementById('reviews-track');
+  const doubled=[...reviews,...reviews];
+  track.innerHTML=doubled.map(r=>`
+    <div class="review-card">
+      <div class="review-top">
+        <div class="review-avatar">${r.avatar}</div>
+        <div class="review-info">
+          <div class="review-name">${r.name}</div>
+          <div class="review-role"><span class="role-badge">${r.badge}</span>${r.role}</div>
+        </div>
+      </div>
+      <div class="review-stars">${'<span>★</span>'.repeat(5)}</div>
+      <div class="review-text">${r.text}</div>
+    </div>
+  `).join('');
+}
+buildReviews();
+
+// ── NAV ──────────────────────────────────────────────────────
+function toggleNav(){
+  document.getElementById('nav-links').classList.toggle('open');
+}
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('nav');
+  nav.style.background=window.scrollY>50?'rgba(4,8,15,0.95)':'rgba(4,8,15,0.8)';
+});
+
+// ── FORM — FormSubmit.co → keval@axiscareers.us ───────────────
+async function handleSubmit(e){
+  if(e) e.preventDefault();
+
+  // Grab fields
+  const name   = document.getElementById('f-name')?.value.trim()   || document.querySelector('input[name="name"]')?.value.trim()   || '';
+  const email  = document.getElementById('f-email')?.value.trim()  || document.querySelector('input[name="email"]')?.value.trim()  || '';
+  const phone  = document.getElementById('f-phone')?.value.trim()  || '';
+  const visa   = document.getElementById('f-visa')?.value          || document.querySelector('select[name="work_authorization"]')?.value || '';
+  const role   = document.getElementById('f-role')?.value.trim()   || document.querySelector('input[name="target_role"]')?.value.trim() || '';
+  const linkedin = document.getElementById('f-linkedin')?.value.trim() || '';
+  const message  = document.getElementById('f-msg')?.value.trim()  || document.querySelector('textarea[name="message"]')?.value.trim() || '';
+
+  // Basic validation
+  const errEl = document.getElementById('form-error');
+  if(!name || !email || !visa || !role || !message){
+    if(errEl){
+      errEl.textContent = '⚠ Please fill in all required fields before submitting.';
+      errEl.style.display = 'block';
+    }
+    return;
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    if(errEl){
+      errEl.textContent = '⚠ Please enter a valid email address.';
+      errEl.style.display = 'block';
+    }
+    return;
+  }
+  if(errEl) errEl.style.display = 'none';
+
+  // Button loading state
+  const btn      = document.getElementById('form-btn');
+  const btnText  = document.getElementById('btn-text');
+  const btnSpin  = document.getElementById('btn-spinner');
+  if(btn){ btn.disabled = true; btn.style.opacity='0.7'; }
+  if(btnText) btnText.style.display = 'none';
+  if(btnSpin) btnSpin.style.display = 'inline';
+
+  try {
+    const res = await fetch('https://formsubmit.co/ajax/keval@axiscareers.us', {
+      method : 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body   : JSON.stringify({
+        _subject : `🚀 New Consultation Request — ${name} (${visa})`,
+        name,
+        email,
+        phone      : phone    || '—',
+        work_authorization: visa,
+        target_role: role,
+        linkedin_url: linkedin || '—',
+        message,
+        _template  : 'table',       // nicely formatted email table
+        _captcha   : 'false',        // disable default captcha (cleaner UX)
+      })
+    });
+
+    const data = await res.json();
+
+    if(data.success === 'true' || data.success === true){
+      // Show success state
+      const fields  = document.getElementById('form-fields');
+      const success = document.getElementById('form-success');
+      if(fields)  fields.style.display  = 'none';
+      if(success) success.style.display = 'block';
+    } else {
+      throw new Error('Submission failed');
+    }
+  } catch(err){
+    // Fallback: open mailto so message is never lost
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\nPhone: ${phone||'—'}\nWork Auth: ${visa}\nTarget Role: ${role}\nLinkedIn: ${linkedin||'—'}\n\nMessage:\n${message}`
+    );
+    window.location.href = `mailto:keval@axiscareers.us?subject=Consultation Request — ${encodeURIComponent(name)}&body=${body}`;
+  } finally {
+    if(btn){ btn.disabled = false; btn.style.opacity='1'; }
+    if(btnText) btnText.style.display = 'inline';
+    if(btnSpin) btnSpin.style.display = 'none';
+  }
+}
+
+function resetForm(){
+  const fields  = document.getElementById('form-fields');
+  const success = document.getElementById('form-success');
+  if(fields){
+    fields.style.display = 'block';
+    fields.querySelectorAll('input,select,textarea').forEach(el=>el.value='');
+  }
+  if(success) success.style.display = 'none';
+}
+
+// ── NAV SMOOTH CLOSE ON MOBILE CLICK ──────────────────────────
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',()=>{
+    document.getElementById('nav-links').classList.remove('open');
+  });
+});
+
+// ── SCROLL PROGRESS BAR ───────────────────────────────────────
+const progressBar=document.getElementById('progress-bar');
+const backTop=document.getElementById('back-top');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
+  progressBar.style.width=pct+'%';
+  // Back to top visibility
+  if(window.scrollY>400)backTop.classList.add('visible');
+  else backTop.classList.remove('visible');
+  // Active nav highlight
+  const sections=['about','process','services','reviews','insights','casestudies','reality','contact'];
+  let current='';
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&window.scrollY>=el.offsetTop-120)current=id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.classList.remove('active');
+    if(a.getAttribute('href')==='#'+current)a.classList.add('active');
+  });
+});
+
+// ── MATRIX RAIN ───────────────────────────────────────────────
+(function(){
+  const mc=document.getElementById('matrix-canvas');
+  if(!mc)return;
+  const cx=mc.getContext('2d');
+  function resizeMatrix(){mc.width=window.innerWidth;mc.height=window.innerHeight}
+  resizeMatrix();window.addEventListener('resize',resizeMatrix);
+  const chars='アイウエオカキクケコサシスセソタチツテトナニヌネノ01010110100111';
+  const cols=Math.floor(mc.width/18);
+  const drops=Array(cols).fill(1);
+  setInterval(()=>{
+    cx.fillStyle='rgba(4,8,15,0.05)';
+    cx.fillRect(0,0,mc.width,mc.height);
+    cx.fillStyle='rgba(0,200,255,0.7)';
+    cx.font='13px JetBrains Mono, monospace';
+    drops.forEach((y,i)=>{
+      const c=chars[Math.floor(Math.random()*chars.length)];
+      cx.fillText(c,i*18,y*18);
+      if(y*18>mc.height&&Math.random()>0.975)drops[i]=0;
+      drops[i]++;
+    });
+  },80);
+})();
+
+// ── MOUSE PARTICLE TRAIL ──────────────────────────────────────
+let lastTrail=0;
+document.addEventListener('mousemove',e=>{
+  const now=Date.now();
+  if(now-lastTrail<40)return;
+  lastTrail=now;
+  const dot=document.createElement('div');
+  dot.className='trail-dot';
+  const hue=Math.random()>0.5?'var(--c1)':'var(--c3)';
+  dot.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;background:${hue};width:${Math.random()*4+2}px;height:${Math.random()*4+2}px`;
+  document.body.appendChild(dot);
+  setTimeout(()=>dot.remove(),600);
+});
+
+// ── INTELLIGENT AI CHAT BOT ───────────────────────────────────
+const knowledgeBase=[
+  {
+    keys:['resume','cv','ats','application tracking','format','bullet','keyword'],
+    answer:`Great question on resumes. Here's what most candidates get wrong: ATS systems reject about 75% of resumes before a human even looks. The fixes are specific — use a single-column format, standard section headers (not "My Experience"), and mirror the exact keywords from the job description. Bullet points should follow: <em>Action verb → What you did → Measurable result</em>. Example: "Developed ML pipeline reducing data processing time by 40%." Avoid tables, columns, graphics, and headers/footers — ATS can't parse them. Want me to walk through your specific field?`
+  },
+  {
+    keys:['linkedin','profile','headline','seo','recruiter','visibility','connections','banner'],
+    answer:`LinkedIn is recruiters' #1 sourcing tool — but most profiles waste it. The headline is the most critical field. Don't write your job title. Write who you are + what you do + what makes you hirable. Example: <em>"Data Scientist | Python · ML · AWS | OPT-EAD Available | Open to Full-Time Roles"</em>. Your About section should open with a hook, not "I am a motivated professional." Turn on "Open to Work" but set it to recruiters only. Skills section needs 10+ endorsements on your top 3 skills. Profile SSI score above 65 gets you 3x more views. What's your current headline?`
+  },
+  {
+    keys:['opt','f-1','optional practical training','ead','work authorization','60 days','grace period'],
+    answer:`OPT strategy is about speed and targeting. Your 12-month clock starts on your EAD start date — not when you find a job. Key mistakes: applying to companies that don't use E-Verify (check everify.uscis.gov), not disclosing OPT status upfront (wastes everyone's time), and using generic resumes. The sweet spot: IT staffing firms (Infosys BPO, HCL, Wipro, iGate), consulting firms (Big 4), and mid-size tech companies in TX, NJ, NC, GA. How many months do you have left on OPT?`
+  },
+  {
+    keys:['stem','stem opt','24 month','extension','e-verify'],
+    answer:`STEM-OPT gives you 24 additional months if your degree is in a qualifying STEM field AND your employer is enrolled in E-Verify. Critical: employers often don't know they need to be E-Verify enrolled — this is your job to confirm before accepting any offer. Use the E-Verify employer search at everify.uscis.gov/search. Also file your STEM-OPT extension at least 90 days before your OPT expires — your school's DSO must approve it first. What's your degree field and remaining OPT time?`
+  },
+  {
+    keys:['h1b','h-1b','lottery','cap','sponsorship','sponsor','petition'],
+    answer:`H-1B is a lottery — 65,000 cap-subject slots and roughly 780,000 applications in 2024 (14% odds). The strategy is: (1) Work on OPT/STEM-OPT at a sponsoring employer, (2) Get them to file H-1B in March for October start, (3) If you lose, stay on STEM-OPT and retry. Cap-exempt employers (universities, non-profits, government research) can file H-1B anytime with no lottery. Companies like Amazon, Google, TCS, Infosys, Cognizant file thousands annually. Want help identifying sponsorship-friendly firms in your field?`
+  },
+  {
+    keys:['canada','pgwp','express entry','lmia','toronto','vancouver','canadian'],
+    answer:`Canada is genuinely one of the best options for international STEM professionals right now. PGWP holders can work for any employer for up to 3 years. Express Entry CRS scores have dropped — STEM profiles are competitive. Key provinces: Ontario (tech/finance), BC (tech), Alberta (energy/engineering). LMIA-exempt streams like the Global Talent Stream (Tech) have 2-week processing. Montreal is emerging for AI/ML roles with significantly lower cost of living. Are you currently in Canada or considering the move?`
+  },
+  {
+    keys:['interview','behavioral','star','technical','prep','question','answer'],
+    answer:`Interview prep has two tracks: behavioral and technical. For behavioral, every answer needs the STAR format — Situation, Task, Action, Result. Prepare 6–8 stories from your experience that flex across different questions (leadership, conflict, failure, success). For technical roles: LeetCode medium difficulty, system design basics (for senior roles), and be ready to walk through a project end-to-end. The biggest killer? Not quantifying results. "I improved the process" vs "I reduced processing time by 35%, saving $80K annually." Which type of interview are you preparing for?`
+  },
+  {
+    keys:['salary','negotiate','offer','compensation','pay','package','counter'],
+    answer:`Never accept the first offer on the same day — always say "Thank you, I'd like to review it and get back to you." Research the range on Levels.fyi (for tech), LinkedIn Salary, and Glassdoor. For OPT/STEM-OPT roles, prevailing wage matters for H-1B later — underpaid OPT leads to H-1B complications. When countering: give a specific number, not a range. "Based on my research and experience, I was expecting $X" is stronger than "I was hoping for more." What's the offer and your target?`
+  },
+  {
+    keys:['job search','apply','applications','rejection','response rate','no response','ghosted'],
+    answer:`Low response rate usually means one of three things: resume isn't ATS-optimized, applying to wrong companies for your visa status, or LinkedIn isn't attracting inbound. The fix isn't applying to more jobs — it's applying smarter. 50 targeted applications beat 500 random ones. Check: Are you applying to E-Verify companies? Is your resume keyword-matched to each JD? Are you following up after 5–7 days? And are recruiters actually viewing your LinkedIn? Profile views under 100/week means your SEO needs work. How many applications have you sent and what's your current response rate?`
+  },
+  {
+    keys:['personal brand','branding','portfolio','github','projects','online presence'],
+    answer:`Personal branding in 2026 is non-negotiable for STEM candidates. LinkedIn is table stakes. What differentiates you: GitHub with real projects (not just class assignments), a personal portfolio site, contributions to open-source, and LinkedIn posts showing your expertise. Even 2–3 posts per month on your field dramatically increases recruiter visibility. For data roles: publish a Kaggle notebook or Medium analysis. For engineers: a working project demo. For analysts: a public Tableau/Power BI dashboard. What's your current online presence like?`
+  },
+  {
+    keys:['data scientist','data science','machine learning','ml','ai','python','sql'],
+    answer:`Data Science on OPT is actually one of the stronger fields right now — demand is high and many firms actively seek OPT candidates through staffing. Key skills recruiters filter on: Python (pandas, scikit-learn, PyTorch/TensorFlow), SQL, cloud (AWS/Azure), and experience with real datasets. Portfolio matters — a project on GitHub with a README showing business impact is worth 3 lines on a resume. Target: consulting firms, healthcare analytics, fintech, and retail analytics teams. Staffing firms like Collabera, Tek Systems, and Mastech specialize in data roles for OPT. Need help positioning your specific stack?`
+  },
+  {
+    keys:['hello','hi','hey','good morning','good afternoon','start','help','what can you'],
+    answer:`Hi there! I'm Keval's career assistant — I can answer real questions about OPT/STEM-OPT strategy, resume optimization, LinkedIn branding, H-1B sponsorship, the Canadian job market, interview prep, and salary negotiation. What's your biggest challenge in your job search right now?`
+  },
+  {
+    keys:['hours','available','reach','contact','call','email','book','appointment','meet','schedule','when'],
+    answer:`Keval is actively available Monday to Friday, 7:30 AM – 4:30 PM Eastern Time. Response time during those hours is typically 2–4 hours. Best way to reach out: fill out the contact form on this page, or email keval@axiscareers.us directly. For a scheduled consultation, mention your timezone in the message and a slot will be confirmed within one business day.`
+  },
+  {
+    keys:['axis','careers','company','axiscareers','about keval','who is'],
+    answer:`Axis Careers (axiscareers.us) specializes in placing international candidates — primarily OPT, STEM-OPT, H-1B, and PGWP holders — across the US and Canada. Keval leads the career advisory side, working directly with candidates on resume strategy, LinkedIn positioning, and employer targeting. It's not a typical staffing firm — the focus is on building a candidate's market position, not just submitting applications. Over 500 candidates guided across 25+ industries. Anything specific you'd like to know?`
+  },
+];
+
+function getBotResponse(input){
+  const q=input.toLowerCase().trim();
+  for(const item of knowledgeBase){
+    if(item.keys.some(k=>q.includes(k)))return item.answer;
+  }
+  // Smart fallback based on detected topics
+  if(q.includes('visa')||q.includes('work permit')||q.includes('authorization')){
+    return `Work authorization is one of the most nuanced areas — and getting it wrong costs you real opportunities. Whether it's OPT, STEM-OPT, H-1B, TN, or Canadian PGWP, each has different employer requirements and timing strategies. Can you share your current visa status and field? That way I can give you specific, actionable guidance instead of general advice.`;
+  }
+  if(q.includes('field')||q.includes('industry')||q.includes('sector')){
+    return `Industry targeting is critical — especially with work authorization in play. Not every company is E-Verify enrolled, and not every role is visa-friendly even at companies that do sponsor. The right target list depends on your field, level, and location. What's your background and what role are you targeting?`;
+  }
+  if(q.length<12){
+    return `Could you tell me a bit more about your situation? For example: your visa status, target role, or what stage of the job search you're at. The more context, the more useful I can be.`;
+  }
+  return `That's a good one. The honest answer depends on specifics I'd need to know about your background and situation. The best next step: reach out to Keval directly at <strong>keval@axiscareers.us</strong> — he typically responds within a few hours during business hours (Mon–Fri, 7:30 AM–4:30 PM EST). You can also use the contact form on this page to send your details.`;
+}
+
+let chatOpen=false;
+let chatInitialized=false;
+
+function toggleChat(){
+  chatOpen=!chatOpen;
+  const panel=document.getElementById('chat-panel');
+  if(chatOpen){
+    panel.classList.add('open');
+    if(!chatInitialized){
+      chatInitialized=true;
+      setTimeout(()=>addBotMsg('Hi there 👋 I\'m Keval\'s career assistant. I can answer real questions about OPT/STEM-OPT, resume strategy, LinkedIn, H-1B, Canada hiring, interview prep, and more.'),300);
+      setTimeout(()=>addBotMsg('What\'s your biggest challenge in your job search right now?'),1100);
+    }
+  }else{
+    panel.classList.remove('open');
+  }
+}
+function closeChat(){chatOpen=false;document.getElementById('chat-panel').classList.remove('open')}
+
+function addBotMsg(html){
+  const msgs=document.getElementById('chat-messages');
+  const typing=document.createElement('div');
+  typing.className='chat-msg bot';
+  typing.innerHTML='<div class="chat-typing"><span></span><span></span><span></span></div>';
+  msgs.appendChild(typing);msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(()=>{typing.innerHTML=html;msgs.scrollTop=msgs.scrollHeight;},700);
+}
+
+function addUserMsg(text){
+  const msgs=document.getElementById('chat-messages');
+  const el=document.createElement('div');
+  el.className='chat-msg user';el.textContent=text;
+  msgs.appendChild(el);msgs.scrollTop=msgs.scrollHeight;
+}
+
+function sendChat(){
+  const inp=document.getElementById('chat-input');
+  const val=inp.value.trim();if(!val)return;
+  addUserMsg(val);inp.value='';
+  document.getElementById('quick-btns').style.display='none';
+  const response=getBotResponse(val);
+  setTimeout(()=>addBotMsg(response),500);
+}
+
+function quickReply(text){
+  if(!chatInitialized){chatInitialized=true}
+  addUserMsg(text);
+  document.getElementById('quick-btns').style.display='none';
+  const response=getBotResponse(text);
+  setTimeout(()=>addBotMsg(response),500);
+}
+
+setTimeout(()=>{
+  const btn=document.getElementById('ai-btn');
+  const badge=document.createElement('div');
+  badge.style.cssText='position:absolute;top:-10px;left:-10px;background:linear-gradient(135deg,var(--c2),var(--c1));color:#fff;font-size:0.6rem;font-weight:700;padding:3px 8px;border-radius:50px;white-space:nowrap;box-shadow:0 0 12px var(--glow2);animation:fadeInUp 0.4s ease;font-family:Inter,sans-serif';
+  badge.textContent='Ask me anything!';
+  btn.appendChild(badge);
+  setTimeout(()=>badge.remove(),4000);
+},5000);
+</script>
+</body>
+</html>
